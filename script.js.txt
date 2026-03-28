@@ -1,0 +1,59 @@
+// script.js
+
+const formulario = document.getElementById('formularioContacto');
+const mensajeEstado = document.getElementById('mensajeEstado'):
+
+formulario.addEventListener('submit', (e) => {
+    e.preventDefault();
+    validarFormulario();
+});
+
+function validarFormulario() {
+    // Captura de datos
+    const nombre = document.getElementById('nombre').value;
+    const email = document.getElementById('email').value;
+
+    // ESCENA 3: Validación simple [cite: 13, 16]
+    if (nombre === "" || email === "") {
+        mensajeEstado.innerText = "Error: Todos los campos son obligatorios.";
+        mensajeEstado.style.color = "red";
+        return;
+    }
+   
+    // ESCENA 4: Notación de objetos (JSON)
+    const datosFormulario = {
+        nombre: nombre,
+        email: email,
+        fecha: new Date().toISOString()
+    };
+
+    console.log("Datos capturados (JSON):", datosFormulario);
+
+    // ESCENA 5: Simulación de envío con Promesa
+    enviarDatos(datosFormulario)
+        .then((respuesta) => {
+            mensajeEstado.innerText = respuesta;
+            mensajeEstado.style.color ="green";
+        })
+        .catch((error) => {
+            mensajeEstado.innerText = error;
+            mensajeEstado.style.color = "red";
+        });
+}
+
+function enviarDatos(datos) {
+    return new Promise((resolve, reject) => {
+        mensajeEstado.innerText = "Enviando datos...";
+
+        setTimeout(() => {
+           // Simulación de éxito
+           if (datos.nombre) {
+               resolve("¡Éxito! El formulario ha sido enviado correctamente.");
+           } else {
+               reject("Hubo un error al procesar el envío.");
+           }
+       }, 2000); // Retraso de 2 segundos para simular asincronía
+   });
+}
+            
+   
